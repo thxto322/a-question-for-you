@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Karabo | Private</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+        :root {
+            --bg: #fffcfc;
+            --primary: #ff4d6d;
+            --secondary: #ffccd5;
+            --text: #4a4a4a;
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        body {
+            background-color: var(--bg);
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- STEP 1: SPLASH/ENVELOPE --- */
+        #splash {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg);
+            position: fixed;
+            width: 100%;
+            z-index: 2000;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .envelope-main {
+            width: 260px;
+            height: 180px;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 10px 40px rgba(255, 77, 109, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--secondary);
+        }
+
+        .wax-seal {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Dancing Script';
+            font-size: 1.4rem;
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+        }
+
+        /* --- STEP 2: MAIN CONTENT --- */
+        #content {
+            display: none;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 20px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            border-radius: 24px;
+            padding: 40px 25px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.03);
+            text-align: center;
+            border: 1px solid white;
+        }
+
+        .music-instruction {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.7; }
+        }
+
+        .spotify-container {
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* --- MINI GAME --- */
+        #game-container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .heart-grid { display: flex; justify-content: center; gap: 15px; margin-top: 15px; }
+
+        .game-heart { 
+            font-size: 2.5rem; cursor: pointer; filter: grayscale(1); 
+            transition: 0.2s;
+        }
+
+        .game-heart.active { filter: grayscale(0); transform: scale(1.15); }
+
+        /* --- PHOTO GRID --- */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transform: rotate(var(--r));
+            border: 1px solid #f9f9f9;
+        }
+
+        .polaroid img { width: 100%; height: auto; display: block; }
+
+        .polaroid-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1rem;
+            margin-top: 12px;
+            color: #555;
+            line-height: 1.2;
+        }
+
+        /* --- THE LETTER & POEM --- */
+        h1 { font-family: 'Playfair Display', serif; font-style: italic; color: var(--primary); font-size: 2.5rem; margin-bottom: 20px; }
+
+        .poem-stanza {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .highlight-text {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-family: 'Dancing Script', cursive;
+            margin: 30px 0;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-yes {
+            background: var(--primary);
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.3);
+            display: inline-block;
+        }
+
+        #noBtn {
+            background: transparent;
+            color: #bbb;
+            border: 1px solid #eee;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* --- SUCCESS --- */
+        #success { display: none; padding: 20px; text-align: center; animation: fadeIn 1s ease; }
+        .video-container {
+            width: 100%;
+            max-width: 380px;
+            margin: 30px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 6px solid white;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        /* --- PARTICLES --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .particle { position: fixed; pointer-events: none; z-index: 3000; animation: floatUp 4s forwards linear; }
+        @keyframes floatUp { 
+            0% { transform: translate(var(--startX), var(--startY)) rotate(0deg); opacity: 1; } 
+            100% { transform: translate(var(--endX), -20vh) rotate(360deg); opacity: 0; } 
+        }
+
+        .bubu-gif { width: 120px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- STEP 1: THE ENVELOPE -->
+    <div id="splash">
+        <p style="font-family: 'Dancing Script'; font-size: 1.4rem; color: var(--primary); margin-bottom: 20px;">A letter for Karabo...</p>
+        <div class="envelope-wrapper" onclick="openLetter()">
+            <div class="envelope-main">
+                <div class="wax-seal">K</div>
+            </div>
+        </div>
+        <p style="margin-top: 30px; font-size: 0.85rem; letter-spacing: 3px; color: var(--primary); font-weight: 600;">CLICK TO OPEN</p>
+    </div>
+
+    <!-- STEP 2: THE CONTENT -->
+    <div id="content">
+        <div class="glass-card">
+            
+            <div class="music-instruction">Play this for the full vibes, my love... 🎧✨</div>
+            <div class="spotify-container">
+                <iframe src="https://open.spotify.com/embed/track/4nHZz756JdbAkRqMqT06rM?utm_source=generator" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            </div>
+
+            <!-- SECURITY GAME -->
+            <div id="game-container">
+                <img src="https://media.tenor.com/Sl997tWv_G0AAAAi/bubu-dudu-bubu.gif" class="bubu-gif" alt="Cute Bear">
+                <p style="font-weight: 600; margin: 0;">Identity Check!</p>
+                <p style="font-size: 0.85rem; color: #888;">Find the 3 hidden hearts to unlock your letter.</p>
+                <div class="heart-grid">
+                    <div class="game-heart" onclick="selectHeart(this)">☁️</div>
+                    <div class="game-heart" data-target="true" onclick="selectHeart(this)">💖</div>
+                    <div class="game-heart" onclick="selectHeart(this)">☁️</div>
+                    <div class="game-heart" data-target="true" onclick="selectHeart(this)">💗</div>
+                    <div class="game-heart" onclick="selectHeart(this)">☁️</div>
+                    <div class="game-heart" data-target="true" onclick="selectHeart(this)">💝</div>
+                </div>
+            </div>
+
+            <!-- THE ORIGINAL LONG LETTER -->
+            <div id="main-letter" style="display: none;">
+                <h1>My Dearest Karabo,</h1>
+                
+                <div class="poem-stanza">
+                    I love you for your kindness.<br>
+                    You give warmth through small acts,<br>
+                    You choose gentle words when the world is loud.<br>
+                    You hold my hand with a care that anchors me,<br>
+                    And you meet my eyes with a beautiful honesty.
+                </div>
+
+                <!-- TIKTOK STYLE PHOTO GALLERY -->
+                <div class="photo-grid">
+                    <div class="polaroid" style="--r: -3deg">
+                        <img src="https://drive.google.com/thumbnail?id=1i-Nbbm6GBH2qFWmvIG0YDYwR-LRVKOo8&sz=w1000">
+                        <div class="polaroid-caption">Your smile shifts my whole mood. ✨</div>
+                    </div>
+                    <div class="polaroid" style="--r: 3deg">
+                        <img src="https://drive.google.com/thumbnail?id=1yvKR9kBIvsiViEaHa0n6IlCSjUo4HMog&sz=w1000">
+                        <div class="polaroid-caption">I'm in awe of your heart. ❤️</div>
+                    </div>
+                    <div class="polaroid" style="--r: -2deg">
+                        <img src="https://drive.google.com/thumbnail?id=1VW2ybU4R4VYZF5ypcPDwyp-82NAfYyQ9&sz=w1000">
+                        <div class="polaroid-caption">You make me feel safe. 🌸</div>
+                    </div>
+                    <div class="polaroid" style="--r: 4deg">
+                        <img src="https://drive.google.com/thumbnail?id=1iB9f013yr6CrZcpbXBhR7eQ4fOb7EPyS&sz=w1000">
+                        <div class="polaroid-caption">My favorite kind of quiet. 💖</div>
+                    </div>
+                </div>
+
+                <div class="poem-stanza">
+                    You give me reasons to keep going when I’m tired.<br>
+                    You wake a quiet hope inside my chest,<br>
+                    A light that turns slow mornings into something bright.
+                </div>
+
+                <div class="poem-stanza">
+                    I choose you today, tomorrow, and every day after.<br>
+                    I choose loyalty. I choose patience. I choose us.<br>
+                    I choose to grow beside you, to learn from you,<br>
+                    And to love you more with every passing second.
+                </div>
+
+                <div class="highlight-text">
+                    I love you. I stay close.<br>
+                    I care deeply. I choose you.
+                </div>
+
+                <div style="margin-top: 50px;">
+                    <h2 style="font-family: 'Playfair Display'; font-style: italic; color: var(--primary);">Will you be my Valentine?</h2>
+                    <button id="yesBtn" class="btn-yes" onclick="showSuccess()">YES! ❤️</button>
+                    <br>
+                    <button id="noBtn" onmouseover="moveNo()" onclick="clickedNo()">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 3: SUCCESS PAGE -->
+    <div id="success">
+        <div class="glass-card">
+            <img src="https://media.tenor.com/X-n_7Xw8I9AAAAAi/bubu-dudu-bubu-and-dudu.gif" style="width: 150px; margin-bottom: 20px;">
+            <h1>Thank you, Karabo.</h1>
+            
+            <div class="music-instruction">Play this one, it's your recent favorite... 🎵🥺</div>
+            <div class="spotify-container">
+                <iframe src="https://open.spotify.com/embed/track/0pFfsqtQQs9Uk4DnXoxwN4?utm_source=generator" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            </div>
+
+            <div style="text-align: left; padding: 0 10px; border-left: 2px solid var(--primary); margin: 30px 0; font-size: 1.1rem; line-height: 1.8; color: #666;">
+                My heart is so incredibly full. Thank you for choosing to walk this life with me. Out of everyone in the world, you chose me, and I promise to never take that for granted.<br><br>
+                <strong>It's me and you, forever.</strong>
+            </div>
+
+            <div class="video-container">
+                <iframe src="https://drive.google.com/file/d/1VDAld9LuVpE0uIH_5Ra-roDu0YGXfNz1/preview" width="100%" height="550" allow="autoplay" frameborder="0"></iframe>
+            </div>
+
+            <h2 id="loveMsg" style="font-family: 'Dancing Script'; color: var(--primary); font-size: 2.8rem; opacity: 0; margin-top: 30px;">I LOVE YOU KARABO</h2>
+        </div>
+    </div>
+
+    <script>
+        let heartsFound = 0;
+        let noClickCount = 0;
+        let yesScale = 1;
+
+        function spawnParticle(symbol) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.innerHTML = symbol;
+            const startX = Math.random() * 100;
+            p.style.setProperty('--startX', startX + 'vw');
+            p.style.setProperty('--startY', '100vh');
+            p.style.setProperty('--endX', (startX + (Math.random() - 0.5) * 40) + 'vw');
+            p.style.left = '0'; p.style.top = '0';
+            p.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 4000);
+        }
+
+        function openLetter() {
+            // Big burst when opening
+            for(let i=0; i<50; i++) {
+                setTimeout(() => spawnParticle(['❤️', '💖', '✨'][Math.floor(Math.random()*3)]), i * 20);
+            }
+
+            document.getElementById('splash').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('splash').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+                window.scrollTo(0,0);
+            }, 500);
+        }
+
+        function selectHeart(el) {
+            if (el.getAttribute('data-target') === 'true' && !el.classList.contains('active')) {
+                el.classList.add('active');
+                heartsFound++;
+                // Small burst for game hearts
+                for(let i=0; i<5; i++) spawnParticle('✨');
+
+                if (heartsFound === 3) {
+                    setTimeout(() => {
+                        document.getElementById('game-container').style.display = 'none';
+                        document.getElementById('main-letter').style.display = 'block';
+                        // Burst when letter unlocks
+                        for(let i=0; i<30; i++) spawnParticle('❤️');
+                    }, 500);
+                }
+            }
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            yesScale += 0.2;
+            yesBtn.style.transform = `scale(${yesScale})`;
+            
+            btn.style.position = 'fixed';
+            btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+            btn.style.zIndex = "1000";
+        }
+
+        function clickedNo() { 
+            noClickCount++;
+            alert(noClickCount === 1 ? "Error: System Malfunction." : "Ao kgonahale! Just click the Yes button lol.");
+        }
+
+        function showSuccess() {
+            document.getElementById('content').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            window.scrollTo(0,0);
+            setTimeout(() => document.getElementById('loveMsg').style.opacity = '1', 800);
+            
+            // Celebration burst
+            for(let i=0; i<100; i++) {
+                setTimeout(() => spawnParticle(['❤️', '🌹', '✨', '💖'][Math.floor(Math.random()*4)]), i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
